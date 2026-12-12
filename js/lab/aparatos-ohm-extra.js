@@ -76,7 +76,7 @@
       el('rect', { x: gx - 1.6, y: y - 1, width: 3.2, height: 9, rx: 1.4, fill: 'url(#ohAluV)', stroke: '#5f6b75', 'stroke-width': .5 }, g);
       el('circle', { cx: gx, cy: y + 8, r: 3.4, fill: 'url(#ohCromoR)', stroke: '#56616a', 'stroke-width': .6 }, g);
     }
-    txt(g, x - 14 + w / 2, y - 12, 'CABLES', { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 800, 'letter-spacing': 1.2, fill: '#3a4855' });
+    txt(g, x - 14 + w / 2, y - 12, i18n.t('CABLES'), { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 800, 'letter-spacing': 1.2, fill: '#3a4855' });
     return g;
   };
 
@@ -119,7 +119,7 @@
     el('path', { d: 'M' + (bx - 2) + ' ' + (y - 24) + ' h114', stroke: '#eef1f3', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g);
     el('path', { d: 'M' + (bx - 2) + ' ' + (y - 22.6) + ' h114', stroke: '#6f7b85', 'stroke-width': .6 }, g);
     el('rect', { x: bx + 24, y: y - 18.5, width: 62, height: 14, rx: 2, fill: '#fbfaf3', stroke: '#c9c3a6', 'stroke-width': .6 }, g);
-    txt(g, bx + 55, y - 8, 'TÉCNICO', { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 800, 'letter-spacing': .6, fill: '#1c2a38' });
+    txt(g, bx + 55, y - 8, i18n.t("TÉCNICO"), { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 800, 'letter-spacing': .6, fill: '#1c2a38' });
     return g;
   };
 

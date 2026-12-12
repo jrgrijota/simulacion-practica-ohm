@@ -210,7 +210,7 @@
     el('path', { d: 'M-50 -263 L-14 -263 L-44 -211 L-50 -211 Z', fill: '#fff', opacity: .16 }, g);
     el('path', { d: 'M-6 -263 L4 -263 L-26 -211 L-36 -211 Z', fill: '#fff', opacity: .08 }, g);
     // rótulo
-    txt(g, 0, -194, 'POLÍMETRO DIGITAL', { 'text-anchor': 'middle', 'font-size': 7.4, 'font-weight': 700, 'letter-spacing': 1.1, fill: '#e9edf0', opacity: .9 }, g);
+    txt(g, 0, -194, i18n.t("POLÍMETRO DIGITAL"), { 'text-anchor': 'middle', 'font-size': 7.4, 'font-weight': 700, 'letter-spacing': 1.1, fill: '#e9edf0', opacity: .9 }, g);
     // esfera del selector
     var cx = 0, cy = -132;
     el('circle', { cx: cx, cy: cy, r: 44, fill: '#1b2025', stroke: '#4d575f', 'stroke-width': .8 }, g);
@@ -240,7 +240,7 @@
     // bornas de entrada
     var JY = -36, JX = { A10: -48, mA: -16, COM: 16, VO: 48 };
     var ROT = { A10: '10A', mA: 'mA', COM: 'COM', VO: 'VΩ' };
-    var SUB = { A10: 'MÁX 10A', mA: 'MÁX 200mA', COM: '', VO: 'MÁX 600V' };
+    var SUB = { A10: i18n.t("MÁX 10A"), mA: i18n.t("MÁX 200mA"), COM: '', VO: i18n.t("MÁX 600V") };
     Object.keys(JX).forEach(function (k) {
       var x = JX[k], rojo = k !== 'COM';
       txt(g, x, JY - 15, ROT[k], { 'text-anchor': 'middle', 'font-size': 8.6, 'font-weight': 800, fill: rojo ? '#ff8b80' : '#e9edf0' });
@@ -251,7 +251,7 @@
       
     });
     el('path', { d: 'M-62 ' + (JY + 26) + ' H62', stroke: '#000', opacity: .2 }, g);
-    txt(g, 0, JY + 20, '10A y mA con fusible · máx. 600 V', { 'text-anchor': 'middle', 'font-size': 6, 'font-weight': 700, fill: '#aeb7bd' });
+    txt(g, 0, JY + 20, i18n.t("10A y mA con fusible · máx. 600 V"), { 'text-anchor': 'middle', 'font-size': 6, 'font-weight': 700, fill: '#aeb7bd' });
     g.bornas = {}; Object.keys(JX).forEach(function (k) { g.bornas[k] = [X + JX[k], Y + JY]; });
     return g;
   };
@@ -277,8 +277,8 @@
     el('path', { d: 'M' + (px + 2) + ' ' + (py + .8) + ' H' + (px + pw - 2), stroke: '#fff', 'stroke-width': 1, opacity: .8 }, g);
     [[px + 8, py + 8], [px + pw - 8, py + 8], [px + 8, py + ph - 8], [px + pw - 8, py + ph - 8]].forEach(function (s) { tornillo(g, s[0], s[1], 3); });
     // rótulos serigrafiados
-    txt(g, px + 18, py + 22, 'FUENTE DE ALIMENTACIÓN', { 'font-size': 9.4, 'font-weight': 800, 'letter-spacing': .3, fill: '#1e2b36' });
-    txt(g, px + 18, py + 35, '0 – 12 V ⎓   máx. 2 A', { 'font-size': 9, 'font-weight': 600, fill: '#3a4855' });
+    txt(g, px + 18, py + 22, i18n.t("FUENTE DE ALIMENTACIÓN"), { 'font-size': 9.4, 'font-weight': 800, 'letter-spacing': .3, fill: '#1e2b36' });
+    txt(g, px + 18, py + 35, i18n.t("0 – 12 V ⎓   máx. 2 A"), { 'font-size': 9, 'font-weight': 600, fill: '#3a4855' });
     el('line', { x1: px + 18, y1: py + 41, x2: px + 166, y2: py + 41, stroke: '#1e2b36', 'stroke-width': .8, opacity: .5 }, g);
     // mando de tensión con escala 0-12 V (sin pantalla: la escala es orientativa)
     var cx = -72, cy = -78;
@@ -287,7 +287,7 @@
       el('line', { x1: f1(M[0]), y1: f1(M[1]), x2: f1(N[0]), y2: f1(N[1]), stroke: '#1e2b36', 'stroke-width': mayor ? 1.3 : .8 }, g);
       if (mayor && Math.round(v) % 2 === 0) { var T = pol(cx, cy, 51, a); txt(g, f1(T[0]), f1(T[1] + 3.4), String(Math.round(v)), { 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 700, fill: '#1e2b36' }); }
     }
-    txt(g, cx, cy + 52, 'TENSIÓN', { 'text-anchor': 'middle', 'font-size': 8.4, 'font-weight': 800, 'letter-spacing': .8, fill: '#1e2b36' });
+    txt(g, cx, cy + 52, i18n.t("TENSIÓN"), { 'text-anchor': 'middle', 'font-size': 8.4, 'font-weight': 800, 'letter-spacing': .8, fill: '#1e2b36' });
     var ang = -135 + 270 * Math.max(0, Math.min(12, V)) / 12;
     el('circle', { cx: cx + 2, cy: cy + 3, r: 32, fill: '#000', opacity: .28, filter: 'url(#ohBlur1)' }, g);
     el('circle', { cx: cx, cy: cy, r: 31, fill: 'url(#ohFalda)', stroke: '#6d7983', 'stroke-width': .8 }, g);
@@ -306,7 +306,7 @@
     else { el('path', { d: rr(sx, sy - 9.5, 14, 19, 2), fill: '#11151a' }, g); el('rect', { x: sx - 14, y: sy - 9.5, width: 14, height: 19, fill: '#525c63' }, g); }
     txt(g, sx - 7, sy + 3.5, 'I', { 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: '#e9edf0' });
     el('circle', { cx: sx + 7, cy: sy, r: 3.2, fill: 'none', stroke: '#e9edf0', 'stroke-width': 1.3 }, g);
-    txt(g, sx, sy - 16, 'RED', { 'text-anchor': 'middle', 'font-size': 7, 'font-weight': 800, 'letter-spacing': .6, fill: '#3a4855' });
+    txt(g, sx, sy - 16, i18n.t('RED'), { 'text-anchor': 'middle', 'font-size': 7, 'font-weight': 800, 'letter-spacing': .6, fill: '#3a4855' });
     function led(x, y, verde, lit, rot) {
       if (lit) el('circle', { cx: x, cy: y, r: 9, fill: verde ? '#3ddc5c' : '#ff3b26', opacity: .45, filter: 'url(#ohHalo)' }, g);
       el('circle', { cx: x, cy: y, r: 4.8, fill: '#9aa5ad' }, g);
@@ -315,7 +315,7 @@
       txt(g, x + 9, y + 3, rot, { 'font-size': 7.6, 'font-weight': 800, 'letter-spacing': .4, fill: '#1e2b36' });
     }
     led(66, -120, true, on, 'ON');
-    led(66, -100, false, !!o.sobrecarga, 'SOBRECARGA');
+    led(66, -100, false, !!o.sobrecarga, i18n.t('SOBRECARGA'));
     // bornas de salida (bornes roscados con capuchón)
     var BY = -52, BX = { pos: 50, neg: 108 };
     txt(g, BX.pos, BY - 23, '+', { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#b3261e' });
@@ -332,8 +332,8 @@
     });
     // pegatina de aviso
     el('rect', { x: px + 176, y: py + 11, width: 92, height: 26, rx: 2, fill: '#fff8d6', stroke: '#d9c26a', 'stroke-width': .7 }, g);
-    txt(g, px + 222, py + 22, 'Monta con la fuente', { 'text-anchor': 'middle', 'font-size': 7.4, 'font-weight': 700, fill: '#5b4700' });
-    txt(g, px + 222, py + 31.5, 'apagada', { 'text-anchor': 'middle', 'font-size': 7.4, 'font-weight': 700, fill: '#5b4700' });
+    txt(g, px + 222, py + 22, i18n.t("Monta con la fuente"), { 'text-anchor': 'middle', 'font-size': 7.4, 'font-weight': 700, fill: '#5b4700' });
+    txt(g, px + 222, py + 31.5, i18n.t("apagada"), { 'text-anchor': 'middle', 'font-size': 7.4, 'font-weight': 700, fill: '#5b4700' });
     g.bornas = { pos: [X + BX.pos, Y + BY], neg: [X + BX.neg, Y + BY] };
     return g;
   };
@@ -399,8 +399,8 @@
     [[-W2 + 9, top + 9], [W2 - 9, top + 9], [-W2 + 9, -21], [W2 - 9, -21]].forEach(function (s) { tornillo(g, s[0], s[1], 2.6); });
     // serigrafía
     var tinta = '#23477a';
-    txt(g, 0, top + 18, 'PORTARRESISTENCIAS', { 'text-anchor': 'middle', 'font-size': 8.6, 'font-weight': 800, 'letter-spacing': .9, fill: tinta });
-    txt(g, 0, top + 29, 'máx. 1/4 W', { 'text-anchor': 'middle', 'font-size': 8, 'font-weight': 600, fill: tinta });
+    txt(g, 0, top + 18, i18n.t('PORTARRESISTENCIAS'), { 'text-anchor': 'middle', 'font-size': 8.6, 'font-weight': 800, 'letter-spacing': .9, fill: tinta });
+    txt(g, 0, top + 29, i18n.t("máx. 1/4 W"), { 'text-anchor': 'middle', 'font-size': 8, 'font-weight': 600, fill: tinta });
     var yb = -72, bx = 70, cx1 = -26, cx2 = 26;
     // pistas impresas (borna → pinza) y símbolo
     el('path', { d: 'M' + (-bx) + ' ' + yb + ' H' + cx1 + ' M' + cx2 + ' ' + yb + ' H' + bx, stroke: '#b9c3ca', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
@@ -466,19 +466,19 @@
     el('rect', { x: x, y: y, width: w, height: h, rx: 6, fill: '#fcfdfc', stroke: '#c7d0d6', filter: 'url(#ohHoja)' }, g);
     el('path', { d: 'M' + (x + w * .55) + ' ' + y + ' L' + (x + w) + ' ' + y + ' L' + (x + w) + ' ' + (y + h * .35) + ' Z', fill: '#fff', opacity: .5 }, g);
     [[x + 12, y - 6, -8], [x + w - 46, y - 6, 7]].forEach(function (t) { el('rect', { x: t[0], y: t[1], width: 34, height: 13, fill: '#f2eccc', opacity: .85, transform: 'rotate(' + t[2] + ' ' + (t[0] + 17) + ' ' + (t[1] + 6) + ')' }, g); });
-    txt(g, x + 14, y + 26, 'CÓDIGO DE COLORES', { 'font-size': 14, 'font-weight': 800, 'letter-spacing': .8, fill: '#14202b' });
+    txt(g, x + 14, y + 26, i18n.t("CÓDIGO DE COLORES"), { 'font-size': 14, 'font-weight': 800, 'letter-spacing': .8, fill: '#14202b' });
     // resistencia de ejemplo
     LAB.resistenciaOhm(g, { x: x + w / 2, y: y + 50, k: 6, bandas: ['amarillo', 'violeta', 'rojo', 'oro'], patas: 4 });
-    txt(g, x + w / 2, y + 80, '1.ª cifra · 2.ª cifra · multiplicador · tolerancia', { 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600, fill: '#3a4855' });
+    txt(g, x + w / 2, y + 80, i18n.t("1.ª cifra · 2.ª cifra · multiplicador · tolerancia"), { 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600, fill: '#3a4855' });
     var filas = [['negro', 'negro', 0, '1'], ['marron', 'marrón', 1, '10'], ['rojo', 'rojo', 2, '100'], ['naranja', 'naranja', 3, '1 000'], ['amarillo', 'amarillo', 4, '10 000'],
       ['verde', 'verde', 5, '100 000'], ['azul', 'azul', 6, ''], ['violeta', 'violeta', 7, ''], ['gris', 'gris', 8, ''], ['blanco', 'blanco', 9, '']];
     var ty = y + 100, fh = 16;
-    txt(g, x + 50, ty, 'color', { 'font-size': 11, fill: '#3a4855' }); txt(g, x + 140, ty, 'cifra', { 'font-size': 11, fill: '#3a4855', 'text-anchor': 'middle' }); txt(g, x + w - 14, ty, 'multiplica por', { 'font-size': 11, fill: '#3a4855', 'text-anchor': 'end' });
+    txt(g, x + 50, ty, i18n.t("color"), { 'font-size': 11, fill: '#3a4855' }); txt(g, x + 140, ty, i18n.t("cifra"), { 'font-size': 11, fill: '#3a4855', 'text-anchor': 'middle' }); txt(g, x + w - 14, ty, i18n.t("multiplica por"), { 'font-size': 11, fill: '#3a4855', 'text-anchor': 'end' });
     filas.forEach(function (f, i) {
       var yy = ty + 6 + i * fh;
       if (i % 2) el('rect', { x: x + 8, y: yy, width: w - 16, height: fh, fill: '#eef2f4' }, g);
       el('rect', { x: x + 14, y: yy + 2.5, width: 28, height: fh - 5, rx: 2, fill: COL[f[0]], stroke: '#7b868e', 'stroke-width': .6 }, g);
-      txt(g, x + 50, yy + 11.8, f[1], { 'font-size': 12.5, 'font-weight': 600, fill: '#14202b' });
+      txt(g, x + 50, yy + 11.8, i18n.t(f[1]), { 'font-size': 12.5, 'font-weight': 600, fill: '#14202b' });
       txt(g, x + 140, yy + 11.8, String(f[2]), { 'font-size': 12.5, 'font-weight': 800, fill: '#14202b', 'text-anchor': 'middle' });
       txt(g, x + w - 14, yy + 11.8, f[3], { 'font-size': 12.5, 'font-weight': 600, fill: '#14202b', 'text-anchor': 'end' });
     });
@@ -486,11 +486,11 @@
     [['oro', 'oro', '± 5 %'], ['plata', 'plata', '± 10 %']].forEach(function (f, i) {
       var yy = ty2 + i * fh;
       el('rect', { x: x + 14, y: yy + 2.5, width: 28, height: fh - 5, rx: 2, fill: COL[f[0]], stroke: '#7b868e', 'stroke-width': .6 }, g);
-      txt(g, x + 50, yy + 11.8, f[1] + ' (4.ª banda)', { 'font-size': 12.5, 'font-weight': 600, fill: '#14202b' });
+      txt(g, x + 50, yy + 11.8, i18n.t('{0} (4.ª banda)', { 0: i18n.t(f[1]) }), { 'font-size': 12.5, 'font-weight': 600, fill: '#14202b' });
       txt(g, x + w - 14, yy + 11.8, f[2], { 'font-size': 12.5, 'font-weight': 800, fill: '#14202b', 'text-anchor': 'end' });
     });
     el('line', { x1: x + 12, y1: y + h - 26, x2: x + w - 12, y2: y + h - 26, stroke: '#d5dce1' }, g);
-    txt(g, x + 14, y + h - 9, 'amarillo violeta rojo oro: 4 700 Ω ± 5 %', { 'font-size': 11, 'font-weight': 600, fill: '#3a4855' });
+    txt(g, x + 14, y + h - 9, i18n.t("amarillo violeta rojo oro: 4 700 Ω ± 5 %"), { 'font-size': 11, 'font-weight': 600, fill: '#3a4855' });
     return g;
   };
 
@@ -515,7 +515,7 @@
       var ry = fy + 70;
       if (f.vacia) {
         el('rect', { x: fx + 12, y: ry - 5, width: fw - 24, height: 10, fill: '#efe9cf', opacity: .8 }, g);
-        txt(g, fx + fw / 2, ry + 3.5, 'en uso', { 'text-anchor': 'middle', 'font-size': 10, 'font-style': 'italic', fill: '#8a7a3a' });
+        txt(g, fx + fw / 2, ry + 3.5, i18n.t("en uso"), { 'text-anchor': 'middle', 'font-size': 10, 'font-style': 'italic', fill: '#8a7a3a' });
       } else {
         if (f.dibujo) f.dibujo(g, fx + fw / 2, ry); else LAB.resistenciaOhm(g, { x: fx + fw / 2, y: ry, k: 1, bandas: f.bandas, patas: 11, quemada: f.quemada });
         el('rect', { x: fx + 6, y: ry - 5, width: 9, height: 10, fill: '#efe9cf', opacity: .85 }, g);

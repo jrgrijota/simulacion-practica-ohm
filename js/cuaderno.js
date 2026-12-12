@@ -112,7 +112,7 @@
   function selBanda(k) {
     var c = campo('b' + k);
     return '<select class="banda' + (c.ok ? ' hecha' : c.rara ? ' rara' : '') + '" id="b' + k + '" aria-label="' + _t('Banda {n}', { n: k + 1 }) + '"' + (c.ok ? ' disabled' : '') + ' style="border-left-color:' + (COLOR[c.v] || 'transparent') + '">' +
-      '<option value="">' + (k + 1) + '.ª</option>' + ORDEN.map(function (n) { return '<option value="' + n + '"' + (c.v === n ? ' selected' : '') + '>' + _t(RES.NOMBRE[n]) + '</option>'; }).join('') + '</select>';
+      '<option value="">' + _t('{n}.ª', { n: k + 1 }) + '</option>' + ORDEN.map(function (n) { return '<option value="' + n + '"' + (c.v === n ? ' selected' : '') + '>' + _t(RES.NOMBRE[n]) + '</option>'; }).join('') + '</select>';
   }
   function huellas() {
     var c = O.E().cont, h = '';
@@ -386,15 +386,15 @@
 
   function exportarCSV() {
     var E = O.E(), filas = [], i, k = libre() ? claveLibre() : st.res;
-    filas.push(['Práctica', 'Ley de Ohm con polímetro']); filas.push(['Nivel', libre() ? 'Libre' : 'Guiada']); filas.push(['Componente', O.nombreComp(k)]);
-    filas.push([]); filas.push(['Medida', 'V (V)', 'I (mA)', 'V / I (Ω)']);
-    if (libre()) { var H = hojaLibre(); H.f.forEach(function (f, j) { filas.push([j + 1, f.v, f.i, f.r]); }); filas.push([]); filas.push(['R (Ω)', H.R]); if (H.recta) filas.push(['Pendiente de la recta (Ω)', num(H.recta, 1)]); }
+    filas.push([i18n.t("Práctica"), i18n.t("Ley de Ohm con polímetro")]); filas.push([i18n.t("Nivel"), libre() ? i18n.t("Libre") : i18n.t("Guiada")]); filas.push([i18n.t("Componente"), O.nombreComp(k)]);
+    filas.push([]); filas.push([i18n.t("Medida"), 'V (V)', 'I (mA)', 'V / I (Ω)']);
+    if (libre()) { var H = hojaLibre(); H.f.forEach(function (f, j) { filas.push([j + 1, f.v, f.i, f.r]); }); filas.push([]); filas.push(['R (Ω)', H.R]); if (H.recta) filas.push([i18n.t("Pendiente de la recta (Ω)"), num(H.recta, 1)]); }
     else {
       for (i = 0; i < 5; i++) filas.push([i + 1, campo('v' + i).v, campo('i' + i).v, campo('r' + i).v]);
-      filas.push([]); filas.push(['R según el código (Ω)', campo('nom').v, '± ' + d().tol + ' %']); filas.push(['R (Ω)', campo('rf').v, bach() ? '± ' + campo('ur').v : '']); filas.push(['R con el óhmetro (Ω)', campo('ohm').v]);
+      filas.push([]); filas.push([i18n.t("R según el código (Ω)"), campo('nom').v, '± ' + d().tol + ' %']); filas.push(['R (Ω)', campo('rf').v, bach() ? '± ' + campo('ur').v : '']); filas.push([i18n.t("R con el óhmetro (Ω)"), campo('ohm').v]);
     }
-    filas.push([]); filas.push(['Informe para el docente']);
-    filas.push(['Fusibles fundidos', E.cont.fusibles]); filas.push(['Resistencias quemadas', E.cont.quemadas]); filas.push(['Bombillas fundidas', E.cont.bombillas]); filas.push(['Cambios de montaje con la fuente encendida', E.cont.tension]);
+    filas.push([]); filas.push([i18n.t("Informe para el docente")]);
+    filas.push([i18n.t("Fusibles fundidos"), E.cont.fusibles]); filas.push([i18n.t("Resistencias quemadas"), E.cont.quemadas]); filas.push([i18n.t("Bombillas fundidas"), E.cont.bombillas]); filas.push([i18n.t("Cambios de montaje con la fuente encendida"), E.cont.tension]);
     var csv = '﻿' + filas.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     a.download = 'ohm-' + String(k).toLowerCase() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
