@@ -650,7 +650,7 @@
     };
     $('#b-copiar').onclick = function () {
       var i = $('#enlace-clase'); i.select();
-      try { navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand('copy'); }
+      try { navigator.clipboard.writeText(i.value).catch(function () { document.execCommand('copy'); }); } catch (e) { document.execCommand('copy'); }
       this.textContent = _t('✓ Copiado');
     };
     document.addEventListener('click', function (ev) { var p = $('#pop-ajustes'); if (!p.hidden && !ev.target.closest('.menu-ajustes')) { p.hidden = true; $('#b-ajustes').setAttribute('aria-expanded', 'false'); } });
