@@ -276,5 +276,13 @@ window.I18N_EN = {
   "RED": "MAINS",
   "SOBRECARGA": "OVERLOAD",
   "PORTARRESISTENCIAS": "RESISTOR HOLDER",
-  "CABLES": "LEADS"
+  "CABLES": "LEADS",
+  "R según el código, en ohmios": "R from the colour code, in ohms",
+  "R mínima": "Minimum R",
+  "R máxima": "Maximum R",
+  "V de la medida": "V of measurement",
+  "I de la medida": "I of measurement",
+  "V / I de la medida": "V / I of measurement",
+  "R, en ohmios": "R, in ohms",
+  "R con el óhmetro": "R with the ohmmeter"
 };

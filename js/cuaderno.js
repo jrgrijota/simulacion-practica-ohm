@@ -105,7 +105,7 @@
   // ── Piezas del cuaderno ──
   function caja(id, extra) {
     var c = campo(id), cls = 'caja' + (c.ok ? ' hecha' : c.rara ? ' rara' : '') + (extra ? ' ' + extra : '');
-    return '<input class="' + cls + '" id="' + id + '" value="' + String(c.v).replace(/"/g, '') + '" inputmode="decimal" autocomplete="off"' + (c.ok ? ' readonly' : '') + ' aria-label="' + (ETIQ[id.replace(/\d/, '')] || id) + (/\d/.test(id) ? ' ' + (+id.slice(-1) + 1) : '') + '">';
+    return '<input class="' + cls + '" id="' + id + '" value="' + String(c.v).replace(/"/g, '') + '" inputmode="decimal" autocomplete="off"' + (c.ok ? ' readonly' : '') + ' aria-label="' + _t(ETIQ[id.replace(/\d/, '')] || id) + (/\d/.test(id) ? ' ' + (+id.slice(-1) + 1) : '') + '">';
   }
   var ETIQ = { nom: 'R según el código, en ohmios', rmin: 'R mínima', rmax: 'R máxima', v: 'V de la medida', i: 'I de la medida', r: 'V / I de la medida', rf: 'R, en ohmios', ohm: 'R con el óhmetro', uv: 'u(V)', ui: 'u(I)', ur: 'u(R)', lv: 'V de la medida', li: 'I de la medida', lr: 'V / I de la medida', lf: 'R' };
   function tic(ok) { return '<div class="tic">' + (ok ? '✓' : '') + '</div>'; }
@@ -213,7 +213,7 @@
   function puntosLibre() { return hojaLibre().f.map(function (f) { return [leer(f.v), leer(f.i)]; }).filter(function (p) { return p[0] != null && p[1] != null && p[0] >= 0 && p[1] >= 0; }); }
   function htmlHoja() {
     var k = claveLibre(), H = hojaLibre(), h, i, pts = puntosLibre();
-    function cj(id, v) { return '<input class="caja" id="' + id + '" value="' + String(v).replace(/"/g, '') + '" inputmode="decimal" autocomplete="off" aria-label="' + ETIQ[id.slice(0, 2)] + ' ' + (+id.slice(2) + 1 || '') + '">'; }
+    function cj(id, v) { return '<input class="caja" id="' + id + '" value="' + String(v).replace(/"/g, '') + '" inputmode="decimal" autocomplete="off" aria-label="' + _t(ETIQ[id.slice(0, 2)]) + ' ' + (+id.slice(2) + 1 || '') + '">'; }
     h = '<section class="hoja crece" id="hoja-cuaderno"><div class="cab"><h2>' + _t('Tu hoja') + '</h2><span class="nota">' + O.nombreComp(k) + ' · ' + _t('aquí no se corrige') + '</span></div>';
     h += htmlTecnico() + '<div class="scroll">' + huellas();
     h += '<table class="t4"><tr><th>' + _t('Medida') + '</th><th>V <small>(V)</small></th><th>I <small>(mA)</small></th><th>V / I <small>(Ω)</small></th></tr>';

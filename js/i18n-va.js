@@ -154,7 +154,7 @@ window.I18N_VA = {
   "7 pasos": "7 passos",
   "<b>Objetivo:</b> comprobar que V / I es constante y medir el valor real de tu resistencia.": "<b>Objectiu:</b> comprovar que V / I és constant i mesurar el valor real de la teua resistència.",
   "<b>Cómo se maneja:</b> todo se arrastra, como en el laboratorio: las clavijas de los cables, los selectores, el mando de la fuente y las resistencias. El interruptor se toca.": "<b>Com es fa anar:</b> tot s'arrossega, com al laboratori: les clavilles dels cables, els selectors, el comandament de la font i les resistències. L'interruptor es toca.",
-  "<b>Cuidado:</b> monta con la fuente apagada y no pases de 4 V. Lo que se funda o se queme queda anotado.": "<b>Compte:</b> munta amb la font apagada i no passis de 4 V. El que es fonga o es cremi queda anotat.",
+  "<b>Cuidado:</b> monta con la fuente apagada y no pases de 4 V. Lo que se funda o se queme queda anotado.": "<b>Compte:</b> munta amb la font apagada i no passis de 4 V. El que es fonga o es creme queda anotat.",
   "<b>Reto final:</b> cambia la resistencia por la bombilla de 6 V y repite las medidas. ¿Cumple la ley de Ohm?": "<b>Repte final:</b> canvia la resistència per la bombeta de 6 V i repetix les mesures. Complix la llei d'Ohm?",
   "Guion de la práctica": "Guió de la pràctica",
   "✓ 7 de 7": "✓ 7 de 7",
@@ -268,5 +268,13 @@ window.I18N_VA = {
   "{n}.ª": "{n}a",
   "RED": "XARXA",
   "SOBRECARGA": "SOBRECÀRREGA",
-  "PORTARRESISTENCIAS": "PORTARESISTÈNCIES"
+  "PORTARRESISTENCIAS": "PORTARESISTÈNCIES",
+  "R según el código, en ohmios": "R segons el codi, en ohms",
+  "R mínima": "R mínima",
+  "R máxima": "R màxima",
+  "V de la medida": "V de la mesura",
+  "I de la medida": "I de la mesura",
+  "V / I de la medida": "V / I de la mesura",
+  "R, en ohmios": "R, en ohms",
+  "R con el óhmetro": "R amb l'ohmímetre"
 };

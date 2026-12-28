@@ -278,5 +278,13 @@ window.I18N_PT = {
   "SOBRECARGA": "SOBRECARGA",
   "PORTARRESISTENCIAS": "PORTA-RESISTORES",
   "CABLES": "CABOS",
-  "No": "Não"
+  "No": "Não",
+  "R según el código, en ohmios": "R segundo o código, em ohms",
+  "R mínima": "R mínima",
+  "R máxima": "R máxima",
+  "V de la medida": "V da medida",
+  "I de la medida": "I da medida",
+  "V / I de la medida": "V / I da medida",
+  "R, en ohmios": "R, em ohms",
+  "R con el óhmetro": "R com o ohmímetro"
 };
