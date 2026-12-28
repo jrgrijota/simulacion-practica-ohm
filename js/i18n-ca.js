@@ -267,5 +267,13 @@ window.I18N_CA = {
   "{n}.ª": "{n}a",
   "RED": "XARXA",
   "SOBRECARGA": "SOBRECÀRREGA",
-  "PORTARRESISTENCIAS": "PORTARESISTÈNCIES"
+  "PORTARRESISTENCIAS": "PORTARESISTÈNCIES",
+  "R según el código, en ohmios": "R segons el codi, en ohms",
+  "R mínima": "R mínima",
+  "R máxima": "R màxima",
+  "V de la medida": "V de la mesura",
+  "I de la medida": "I de la mesura",
+  "V / I de la medida": "V / I de la mesura",
+  "R, en ohmios": "R, en ohms",
+  "R con el óhmetro": "R amb l'ohmímetre"
 };

@@ -279,5 +279,13 @@ window.I18N_EU = {
   "RED": "SAREA",
   "SOBRECARGA": "GAINKARGA",
   "PORTARRESISTENCIAS": "ERRESISTENTZIA-EUSKARRIA",
-  "CABLES": "KABLEAK"
+  "CABLES": "KABLEAK",
+  "R según el código, en ohmios": "R kodearen arabera, ohmetan",
+  "R mínima": "R minimoa",
+  "R máxima": "R maximoa",
+  "V de la medida": "Neurketaren V",
+  "I de la medida": "Neurketaren I",
+  "V / I de la medida": "Neurketaren V / I",
+  "R, en ohmios": "R, ohmetan",
+  "R con el óhmetro": "R ohmimetroarekin"
 };

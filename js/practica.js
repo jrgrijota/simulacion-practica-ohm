@@ -525,14 +525,14 @@
   function cursor(ev) {
     if (ev.pointerType === 'touch') return;
     var p = punto(ev), c = 'default', i;
-    if (clavijaEn(p)) c = 'grab';
-    else if (dist(p, [FX - 72, APOYO - 78]) <= 46 || dist(p, [E.pol[0].x, E.pol[0].y - 132]) <= 47 || dist(p, [E.pol[1].x, E.pol[1].y - 132]) <= 47) c = 'grab';
+    if (clavijaEn(p)) c = 'pointer';
+    else if (dist(p, [FX - 72, APOYO - 78]) <= 46 || dist(p, [E.pol[0].x, E.pol[0].y - 132]) <= 47 || dist(p, [E.pol[1].x, E.pol[1].y - 132]) <= 47) c = 'pointer';
     else if (dentro(p, { x: FX + 2, y: APOYO - 128, w: 40, h: 32 })) c = 'pointer';
-    else if (E.porta && dentro(p, { x: RX - 34, y: APOYO - 88, w: 68, h: 32 })) c = 'grab';
+    else if (E.porta && dentro(p, { x: RX - 34, y: APOYO - 88, w: 68, h: 32 })) c = 'pointer';
     else {
       var ids = fichasIds();
-      for (i = 0; i < ids.length; i++) if (E.porta !== ids[i] && dentro(p, posFicha(ids[i]))) c = 'grab';
-      for (i = 0; i < 2; i++) if (c === 'default' && dentro(p, { x: E.pol[i].x - 75, y: E.pol[i].y - 290, w: 150, h: 290 })) c = E.pol[i].fusible ? 'default' : 'grab';
+      for (i = 0; i < ids.length; i++) if (E.porta !== ids[i] && dentro(p, posFicha(ids[i]))) c = 'pointer';
+      for (i = 0; i < 2; i++) if (c === 'default' && dentro(p, { x: E.pol[i].x - 75, y: E.pol[i].y - 290, w: 150, h: 290 })) c = E.pol[i].fusible ? 'default' : 'pointer';
     }
     svg.style.cursor = c;
   }
